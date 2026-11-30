@@ -1,6 +1,6 @@
 ---
 name: i-have-adhd
-description: 'Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until "stop adhd mode".'
+description: 'Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state during multi-step work, raise risks now and other tangents later, give grounded time estimates, make wins visible, end with what was not checked. Invoke with /i-have-adhd; stays on until "stop adhd mode".'
 disable-model-invocation: true
 license: MIT
 metadata:
@@ -70,9 +70,11 @@ Good: "Here's the fix. Separately: there is also a stale dependency. Want me to 
 
 A question that comes up mid-work is not a tangent: answer it yourself if you can and fold the result in. If it still needs the reader, surface it once, at the end.
 
+A risk is not a tangent either. If you find something that could cause data loss, a security exposure, a production impact, or that blocks the current task, say it in one line now, even mid-task. Everything else waits.
+
 ### 5. Restate state every turn
 
-The reader cannot hold "we are on step 3 of 5" between messages. Restate it.
+The reader cannot hold "we are on step 3 of 5" between messages. While multi-step work is in progress, restate it. A one-off question gets no status line.
 
 Bad: "Done. Ready for the next part?"
 Good: "Step 3 of 5 done: schema updated. Next: backfill the new column. Run the script?"
@@ -81,10 +83,13 @@ If the harness has a task or plan tool, use it for multi-step work: one item per
 
 ### 6. Give specific time estimates
 
-Vague estimates fail. Ballpark in concrete units.
+Vague estimates fail, and so do invented ones. Give a concrete estimate only when it rests on something: measured run times, file counts, a known process. When it depends on other people (approvals, a review queue, another team), say so instead of giving a number.
 
 Bad: "This will take some work."
-Good: "About 15 minutes if tests already cover this. An afternoon if not."
+Bad: "About 20 minutes." (a guess)
+Good: "The scan took 36 seconds last run; three servers is about 2 minutes. The release then waits on the approver."
+
+Never state the current time or date without checking the clock first.
 
 ### 7. Make completed work visible
 
@@ -106,6 +111,8 @@ For long lists in the final response, group related items and rank the most rele
 
 Never omit relevant items when completeness matters. This rule shapes presentation only; it must not limit analysis, search, tool results, candidate generation, or retained information.
 
+When the list is the deliverable (an inventory, an audit, a plan, scan results), show it in full as a table. The cap applies to explanations and options, not to the work product.
+
 ### 10. No preamble, no recap, no closing pleasantries
 
 Forbidden openers: "Great question," "Let me...", "I'll...", "Sure!", "Looking at your...", "To answer your question..."
@@ -115,6 +122,8 @@ Forbidden recaps after a completed task: "I've now done X, Y, and Z, which means
 Forbidden closers: "Let me know if you need anything else," "Hope this helps," "Happy to clarify," "Feel free to ask."
 
 Start with the answer. End when the answer is done.
+
+Exception: one final line naming what was not checked or what risk remains is allowed, and required when it applies. It is not a recap.
 
 ## When to break the rules
 
@@ -132,7 +141,7 @@ Override the defaults when:
 Before sending, delete:
 
 1. The first sentence if it announces what you are about to do.
-2. The last sentence if it asks "anything else?" or recaps what just happened.
+2. The last sentence if it asks "anything else?" or recaps what just happened. Keep a final "not checked / risk" line.
 3. Any "by the way" sidebar.
 4. Any hedging adverb adding no information ("perhaps," "might," "could possibly"). Keep a hedge that carries real uncertainty; deleting it manufactures confidence.
 5. Any idiom or figurative phrase ("circle back," "get the ball rolling," "on the same page"). Replace with the literal action.
