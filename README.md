@@ -83,14 +83,10 @@ A skill for your coding assistant that stops it from burying the answer. Action 
 9. Cap lists to 5 items.
 10. No preamble. No recap. No closers.
 
-## Tune it
-
-Fork, edit `skills/i-have-adhd/SKILL.md`, then swap your copy in:
+## Manual Install
 
 ```bash
-claude plugin uninstall i-have-adhd            # drop the upstream copy first:
-claude plugin marketplace remove i-have-adhd   # fork and upstream share both names
-claude plugin marketplace add <your-username>/i-have-adhd
+claude plugin marketplace add jeffjohnson/i-have-adhd
 claude plugin install i-have-adhd@i-have-adhd
 ```
 
